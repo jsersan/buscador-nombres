@@ -1,54 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Generador de Nombres</title>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/skeleton.css">
     <link rel="stylesheet" href="css/custom.css">
 </head>
-
 <body>
     <div class="container">
         <div id="contenido" class="contenido">
-            <h1>Generador de Nombres</h1>
-            <form action="#" id="generar-nombre">
+            <h1>Buscador de Nombres</h1>
+            <div class="card">
                 <div class="row">
                     <div class="six columns">
-                        <label for="origen">Origen del Nombre:</label>
-                        <select class="u-full-width" id="origen">
-                            <option value=''>-- Seleccione --</option>
-                            <option value="france">Francia</option>
-                            <option value="germany">Alemania</option>
-                            <option value="russia">Rusia</option>
 
-                            <option value="United States">Estados Unidos</option>
-                            <option value="spain">España</option>
+                        <label for="continente">Continente:</label>
+                        <select class="u-full-width" id="continente"></select>
+
+                        <label for="pais">País:</label>
+                        <select class="u-full-width" id="pais" disabled>
+                            <option value="">-- Selecciona primero un continente --</option>
                         </select>
-                        <label for="genero">Genero:</label>
+
+                        <label for="region">Región <span class="badge">solo España</span>:</label>
+                        <select class="u-full-width" id="region" disabled>
+                            <option value="">-- N/A --</option>
+                        </select>
+
+                        <label for="genero">Género:</label>
                         <select class="u-full-width" id="genero">
-                                <option value=''>-- Seleccione --</option>
-                                <option value="male">Hombre</option>
-                                <option value="female">Mujer</option>
+                            <option value="">Ambos</option>
+                            <option value="male">Masculino</option>
+                            <option value="female">Femenino</option>
                         </select>
-                        <label>Nombres a Generar</label>
-                        <input type="number" id="numero" class="u-full-width" min="5" max="15" value="5">
-                        <input class="button-primary u-full-width" type="submit" value="Generar">
+
+                        <label for="numero">Nombres a Generar (máx. 10):</label>
+                        <input type="number" id="numero" class="u-full-width" min="1" max="10" value="5">
+
+                        <button class="button-primary u-full-width" id="btn-generar">GENERAR</button>
                     </div>
 
                     <div class="six columns">
-                        <div id="resultado"></div>
+                        <div id="resultado">
+                            <div class="placeholder">
+                                <span>🌍</span>
+                                <p>Selecciona opciones y pulsa <strong>Generar</strong></p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-            </form>
+            </div>
         </div>
     </div>
 
     <script src="js/app.js"></script>
 </body>
-
 </html>
